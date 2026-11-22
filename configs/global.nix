@@ -126,18 +126,6 @@ in
       ]
       [
         "n"
-        "[d"
-        (luaExpr "vim.diagnostic.goto_prev")
-        { }
-      ]
-      [
-        "n"
-        "]d"
-        (luaExpr "vim.diagnostic.goto_next")
-        { }
-      ]
-      [
-        "n"
         "<Leader>q"
         (luaExpr "vim.diagnostic.setloclist")
         { }

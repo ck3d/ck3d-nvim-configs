@@ -22,4 +22,4 @@ augroup RestoreCursor
 augroup END
 
 " see help lua-highlight
-au TextYankPost * silent! lua vim.highlight.on_yank()
+au TextYankPost * silent! lua vim.hl.on_yank()

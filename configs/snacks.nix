@@ -7,16 +7,15 @@ in
     after = [ "leader" ];
     plugins = [ pkgs.vimPlugins.snacks-nvim ];
     setup.args = {
-      input.enable = true;
-      picker.enable = true;
-      notifier.enable = true;
-      terminal.enable = true;
-      lazygit.enable = true;
-      words.enable = true;
-      image.enable = true;
-      scroll.enable = true;
-      statuscolumn.enable = true;
-      gitblame.enable = true;
+      input.enabled = true;
+      picker.enabled = true;
+      notifier.enabled = true;
+      terminal.enabled = true;
+      lazygit.enabled = true;
+      words.enabled = true;
+      image.enabled = true;
+      scroll.enabled = true;
+      statuscolumn.enabled = true;
     };
     keymaps = map (toKeymap { silent = true; }) [
       [
