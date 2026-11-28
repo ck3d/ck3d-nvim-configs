@@ -3,15 +3,16 @@
     "nix2nvimrc": {
       "flake": false,
       "locked": {
-        "lastModified": 1780745451,
-        "narHash": "sha256-bPPH5ReZ9jChr3WUKHYkK894w4gSxl10Nc4fWqsXCT0=",
+        "lastModified": 1795891905,
+        "narHash": "sha256-JE3Gyvqia2Y+amOmvoHimfH2D10Hv0I4jPSCOod0wlY=",
         "owner": "ck3d",
         "repo": "nix2nvimrc",
-        "rev": "cf697ba074414537fd31b97c4222dfcd57baf875",
+        "rev": "79a0449bcbbf60ea1eaedfad6989e7d90b5ea58c",
         "type": "github"
       },
       "original": {
         "owner": "ck3d",
+        "ref": "native-lsp",
         "repo": "nix2nvimrc",
         "type": "github"
       }

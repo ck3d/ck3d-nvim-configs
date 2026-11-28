@@ -19,7 +19,7 @@ let
 in
 {
   configs.null-ls = {
-    inherit (config.config.lspconfig) after;
+    inherit (config.config.lsp) after;
     plugins = [
       pkgs.vimPlugins.none-ls-nvim
       pkgs.vimPlugins.plenary-nvim
@@ -35,7 +35,6 @@ in
           "formatting.stylua"
         ]
       );
-      on_attach = ./lspconfig-on_attach.lua;
     };
     env.PATH.values =
       lib.optional hasPrettier pkgs.prettier

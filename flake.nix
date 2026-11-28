@@ -4,7 +4,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     nix2nvimrc = {
-      url = "github:ck3d/nix2nvimrc";
+      url = "github:ck3d/nix2nvimrc/native-lsp";
       flake = false;
     };
   };

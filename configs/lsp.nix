@@ -20,7 +20,7 @@ let
       ];
     };
     beancount = {
-      servers.beancount.config.init_options.root_file = "Root.beancount";
+      servers.beancount.init_options.root_file = "Root.beancount";
       packages = [ pkgs.beancount-language-server ];
     };
     cpp = {
@@ -32,7 +32,15 @@ let
       packages = [ pkgs.vscode-langservers-extracted ];
     };
     go = {
-      servers.gopls = { };
+      servers.gopls = {
+        # nvim-lspconfig's default gopls root_dir calls `go env` via vim.system,
+        # which throws ENOENT when `go` is not in PATH.
+        root_dir = luaExpr ''
+          function(bufnr, on_dir)
+            on_dir(vim.fs.root(bufnr, { "go.work", "go.mod", ".git" }))
+          end
+        '';
+      };
       packages = [ pkgs.gopls ];
     };
     html = {
@@ -40,7 +48,7 @@ let
       packages = [ pkgs.vscode-langservers-extracted ];
     };
     javascript = {
-      servers.ts_ls.config = { };
+      servers.ts_ls = { };
       packages = [
         pkgs.typescript-language-server
         pkgs.nodejs
@@ -52,7 +60,7 @@ let
       packages = [ pkgs.vscode-langservers-extracted ];
     };
     lua = {
-      servers.lua_ls.config.settings.Lua = ./sumneko_lua.config.lua;
+      servers.lua_ls.settings.Lua = ./sumneko_lua.config.lua;
       packages = [
         pkgs.lua-language-server
       ]
@@ -66,7 +74,7 @@ let
       ];
     };
     nix = {
-      servers.nixd.config = {
+      servers.nixd = {
         # https://github.com/nix-community/nixd/blob/main/nixd/docs/configuration.md#where-to-place-the-configuration
         settings.nixd.formatting.command = [ "nixfmt" ];
       };
@@ -102,7 +110,7 @@ let
       ];
     };
     xml = {
-      servers.lemminx.config.filetypes = [ "xslt" ];
+      servers.lemminx.filetypes = [ "xslt" ];
       packages = [ pkgs.lemminx ];
     };
     yaml = {
@@ -112,18 +120,15 @@ let
   };
 
   enabledLangs = lib.filterAttrs (name: _: hasLang name) langs;
+  servers = lib.concatMapAttrs (_: lang: lang.servers) enabledLangs;
 in
 {
-  configs.lspconfig = {
-    after = [
-      "global"
-      "blink.cmp"
-    ];
+  configs.lsp = {
+    after = [ "global" ];
     plugins = [ pkgs.vimPlugins.nvim-lspconfig ];
-    lspconfig = {
-      servers = lib.concatMapAttrs (_: lang: lang.servers) enabledLangs;
-
-      capabilities = luaExpr "require'blink.cmp'.get_lsp_capabilities(vim.lsp.protocol.make_client_capabilities())";
+    lsp = {
+      configs = lib.filterAttrs (_: cfg: cfg != { }) servers;
+      enable = lib.attrNames servers;
 
       keymaps = map (nix2nvimrc.toKeymap { silent = true; }) [
         [
@@ -140,7 +145,7 @@ in
         ]
       ];
 
-      on_attach = ./lspconfig-on_attach.lua;
+      on_attach = ./lsp-on_attach.lua;
     };
 
     env.PATH.values = lib.concatMap (lang: lang.packages) (lib.attrValues enabledLangs);
