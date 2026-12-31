@@ -95,6 +95,11 @@
             ++ (builtins.attrValues self.nix2nvimrcConfigs);
         in
         {
+          vimPlugins = prev.vimPlugins.extend (
+            _: _:
+            builtins.mapAttrs (name: _: final.callPackage (./pkgs + "/${name}") { }) (builtins.readDir ./pkgs)
+          );
+
           ${namespace} =
             (lib.concatMapAttrs (
               group: languages:
