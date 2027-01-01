@@ -36,6 +36,8 @@ in
         ; Needed for nvim temp files, shada, swap, undo, and user project files
         (allow file-write*)
         (deny network*)
+        ; Allow local IPC (e.g. Orca) while blocking direct IP connections.
+        (allow network-outbound (remote unix-socket))
 
         (allow signal (target same-sandbox))
         (allow process-fork)
