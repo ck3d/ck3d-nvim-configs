@@ -3,11 +3,11 @@
     "nix2nvimrc": {
       "flake": false,
       "locked": {
-        "lastModified": 1798718192,
-        "narHash": "sha256-JE3Gyvqia2Y+amOmvoHimfH2D10Hv0I4jPSCOod0wlY=",
+        "lastModified": 1798802841,
+        "narHash": "sha256-W64o0CxCRGiHEazUFzHEqrBWLhcBsR9K1DZX5tLyJaU=",
         "owner": "ck3d",
         "repo": "nix2nvimrc",
-        "rev": "530c9c6eb9134422b2f5d781572ebfb0037c3084",
+        "rev": "e1e907785525c2abf4a98868f7988086d231f653",
         "type": "github"
       },
       "original": {
