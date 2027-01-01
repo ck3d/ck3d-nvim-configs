@@ -26,6 +26,7 @@ let
     cpp = {
       servers.clangd = { };
       packages = [ pkgs.clang-tools ];
+      sandbox.cacheDirs = [ "clangd" ];
     };
     css = {
       servers.cssls = { };
@@ -42,6 +43,10 @@ let
         '';
       };
       packages = [ pkgs.gopls ];
+      sandbox.cacheDirs = [
+        "go-build"
+        "gopls"
+      ];
     };
     html = {
       servers.html = { };
@@ -82,6 +87,7 @@ let
         pkgs.nixd
         pkgs.nixfmt
       ];
+      sandbox.cacheDirs = [ "nix" ];
     };
     python = {
       servers.pyright = { };
@@ -108,10 +114,12 @@ let
         pkgs.typstyle
         pkgs.typst
       ];
+      sandbox.cacheDirs = [ "typst" ];
     };
     xml = {
       servers.lemminx.filetypes = [ "xslt" ];
       packages = [ pkgs.lemminx ];
+      sandbox.homePaths = [ ".lemminx" ];
     };
     yaml = {
       servers.yamlls = { };
@@ -120,6 +128,7 @@ let
   };
 
   enabledLangs = lib.filterAttrs (name: _: hasLang name) langs;
+  enabledLangList = lib.attrValues enabledLangs;
   servers = lib.concatMapAttrs (_: lang: lang.servers) enabledLangs;
 in
 {
@@ -148,6 +157,8 @@ in
       on_attach = ./lsp-on_attach.lua;
     };
 
-    env.PATH.values = lib.concatMap (lang: lang.packages) (lib.attrValues enabledLangs);
+    env.PATH.values = lib.concatMap (lang: lang.packages) enabledLangList;
   };
+
+  sandbox = lib.mkMerge (lib.catAttrs "sandbox" enabledLangList);
 }

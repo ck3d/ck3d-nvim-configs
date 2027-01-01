@@ -128,4 +128,9 @@ in
       ]
     ];
   };
+
+  sandbox = {
+    cacheDirs = [ "lazygit" ];
+    stateDirs = [ "lazygit" ];
+  };
 }
