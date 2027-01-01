@@ -38,6 +38,7 @@ in
         (deny network*)
         ; Allow local IPC (e.g. Orca) while blocking direct IP connections.
         (allow network-outbound (remote unix-socket))
+        (allow network-bind network-inbound (local unix-socket))
 
         (allow signal (target same-sandbox))
         (allow process-fork)
